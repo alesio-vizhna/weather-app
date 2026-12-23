@@ -26,3 +26,14 @@ python3 weather.py
 - **Cache** (default on, 10 λεπτά):
   - `python3 weather.py -c Athens` (χρησιμοποιεί cache)
   - `python3 weather.py -c Athens --no-cache` (πάντα live)
+
+## Web έκδοση
+```bash
+python3 app.py
+```
+Μετά άνοιξε το http://127.0.0.1:8000 στον browser.
+
+## Tests
+```bash
+python3 -m unittest -v
+```

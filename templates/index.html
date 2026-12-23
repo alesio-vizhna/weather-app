@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Καιρός</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <form id="search">
+      <label for="city">Πόλη</label>
+      <div class="row">
+        <input id="city" name="city" type="search" autocomplete="off" placeholder="π.χ. Αθήνα" required>
+        <button type="submit">Αναζήτηση</button>
+      </div>
+      <fieldset>
+        <legend>Μονάδες</legend>
+        <label><input type="radio" name="units" value="metric" checked> °C</label>
+        <label><input type="radio" name="units" value="imperial"> °F</label>
+      </fieldset>
+    </form>
+
+    <p id="status" role="status">Γράψε μια πόλη για να δεις τον καιρό της τώρα.</p>
+
+    <article id="result" hidden>
+      <h1><span id="place"></span></h1>
+      <p id="time"></p>
+      <p id="temp"></p>
+      <p id="description"></p>
+      <p id="range"></p>
+
+      <figure id="sun">
+        <svg viewBox="0 0 400 130" aria-hidden="true">
+          <path class="arc" d="M20 110 A180 95 0 0 1 380 110"/>
+          <line class="horizon" x1="0" y1="110" x2="400" y2="110"/>
+          <circle id="sun-dot" r="10"/>
+        </svg>
+        <figcaption>
+          <span>Ανατολή <b id="sunrise"></b></span>
+          <span>Δύση <b id="sunset"></b></span>
+        </figcaption>
+      </figure>
+
+      <dl>
+        <div><dt>Άνεμος</dt><dd id="wind"></dd></div>
+        <div><dt>Υγρασία</dt><dd id="humidity"></dd></div>
+        <div><dt>Πίεση</dt><dd id="pressure"></dd></div>
+      </dl>
+    </article>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

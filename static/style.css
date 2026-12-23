@@ -1,0 +1,64 @@
+/* Το χρώμα του ουρανού αλλάζει με τον καιρό (data-sky στο body, από το app.js). */
+:root { --sky: #1d5c9e; --sun: #ffd166; --line: rgb(255 255 255 / .35); }
+body[data-sky="clouds"] { --sky: #4b5d70; }
+body[data-sky="rain"]   { --sky: #2c4a5e; }
+body[data-sky="snow"]   { --sky: #55708a; }
+body[data-sky="night"]  { --sky: #161f3d; --sun: #dfe6f5; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sky);
+  color: #fff;
+  font: 1.0625rem/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  transition: background-color .6s;
+}
+main { max-width: 35rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+
+.row { display: flex; gap: .5rem; margin-top: .25rem; }
+input[type="search"] {
+  flex: 1; min-width: 0; padding: .7rem .9rem;
+  font: inherit; color: #14202c; background: #fff;
+  border: 0; border-radius: .5rem;
+}
+button {
+  padding: .7rem 1.1rem; font: inherit; font-weight: 600;
+  color: #14202c; background: var(--sun);
+  border: 0; border-radius: .5rem; cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+fieldset { display: flex; gap: 1.25rem; margin: .75rem 0 0; padding: 0; border: 0; }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+fieldset input { accent-color: var(--sun); }
+
+#status { margin: 2rem 0; }
+#status:empty { margin: 0; }
+
+article { margin-top: 2.5rem; }
+article p { margin: 0; }
+h1 { margin: 0; font-size: 1.75rem; line-height: 1.2; overflow-wrap: anywhere; }
+#temp {
+  margin: .75rem 0 0 -.04em;
+  font-size: clamp(6rem, 30vw, 10rem); font-weight: 200; line-height: 1;
+  letter-spacing: -.04em; font-variant-numeric: tabular-nums;
+}
+#description { font-size: 1.5rem; }
+#description::first-letter { text-transform: uppercase; }
+
+figure { margin: 2.5rem 0 0; }
+svg { display: block; width: 100%; overflow: visible; }
+.arc { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; }
+.horizon { stroke: var(--line); stroke-width: 1; }
+#sun-dot { fill: var(--sun); }
+figcaption { display: flex; justify-content: space-between; margin-top: .5rem; }
+
+dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0 0; }
+dd { margin: 0; font-size: 1.25rem; font-weight: 600; }
+
+@media (max-width: 26rem) { dd { font-size: 1.05rem; } }
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }

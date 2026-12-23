@@ -66,7 +66,8 @@ def fetch_weather(city: str, *, units: str = "metric", lang: str = "el", use_cac
     try:
         resp = requests.get(BASE_URL, params=params, timeout=10)
     except requests.RequestException as e:
-        raise RuntimeError(f"Πρόβλημα δικτύου: {e}") from e
+        # Όχι το {e} στο μήνυμα: περιέχει το URL, άρα και το API key.
+        raise RuntimeError("Πρόβλημα δικτύου. Έλεγξε τη σύνδεσή σου.") from e
 
     try:
         data = resp.json()
